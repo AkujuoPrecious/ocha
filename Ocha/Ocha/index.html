@@ -1,0 +1,1571 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OCHA – Landing</title>
+
+  <!-- Fonts (swap if your Figma uses different ones) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --hero-bg:#bff5ff;
+      --page-bg:#f5f5f5;
+      --ink:#111;
+      --muted:#5b5b5b;
+      --dark:#0f0f0f;
+      --dark2:#151515;
+
+      --teal:#39d7c4;
+      --blue:#00c8ff;
+
+      --stroke:#000;
+      --radius-xl:40px;
+      --radius-lg:28px;
+      --radius-md:22px;
+      --pill:999px;
+
+      --shadow-hard:0 8px 0 rgba(0,0,0,1);
+      --shadow-mid:0 12px 0 rgba(0,0,0,.45);
+      --shadow-soft:0 14px 30px rgba(0,0,0,.12);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:var(--page-bg);
+      color:var(--ink);
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      line-height:1.5;
+      scroll-behavior:smooth;
+    }
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    button,input,select{font-family:inherit}
+
+    .container{
+      width:min(1120px, calc(100% - 48px));
+      margin:0 auto;
+    }
+    section{padding:80px 0}
+
+    /* -------------------------
+       NAV
+    -------------------------- */
+    .hero{
+      /* YOU will insert your hero bg image here */
+      background-image:
+        linear-gradient(to bottom, rgba(0,0,0,0.15), rgba(0,0,0,0.15)),
+        url("hero.gif");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-attachment: scroll;
+
+      padding-top:28px;
+      padding-bottom:96px;
+      overflow:hidden;
+      position:relative;
+      min-height:100vh;
+    }
+
+    .nav{
+      background:#fff;
+      border:3px solid var(--stroke);
+      border-radius:var(--pill);
+      box-shadow:var(--shadow-hard);
+      padding:10px 22px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      flex-wrap:nowrap;
+      position:relative;
+      overflow:visible;
+      z-index:1000;
+    }
+    .nav-left{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+    .logo{
+      font-family:"Space Grotesk",system-ui,sans-serif;
+      font-weight:800;
+      letter-spacing:.22em;
+      font-size:20px;
+      white-space:nowrap;
+    }
+    .logo img{
+      height:32px;
+      width:auto;
+    }
+    .nav-links{
+      display:flex;
+      gap:22px;
+      font-size:14px;
+      flex-wrap:wrap;
+    }
+    .nav-links a{position:relative;padding:4px 0}
+    .nav-links a:after{
+      content:"";
+      position:absolute;
+      left:0;bottom:0;
+      width:0;height:2px;
+      background:#000;
+      transition:width .18s ease;
+    }
+    .nav-links a:hover:after{width:100%}
+
+    .nav-cta{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      border:2px solid var(--stroke);
+      border-radius:var(--pill);
+      background:var(--hero-bg);
+      padding:8px 16px;
+      cursor:pointer;
+      font-weight:600;
+      font-size:13px;
+      box-shadow:0 5px 0 #000;
+      transition:transform .1s, box-shadow .1s;
+    }
+    .nav-cta:hover{transform:translateY(1px);box-shadow:0 3px 0 #000}
+    .nav-cta .dot{
+      width:22px;height:22px;
+      border-radius:999px;
+      border:2px solid #000;
+      display:grid;
+      place-items:center;
+      background:#fff;
+      font-size:12px;
+    }
+
+    /* Hamburger Menu */
+    .hamburger{
+      display:none;
+      flex-direction:column;
+      gap:4px;
+      cursor:pointer;
+      padding:8px;
+      background:transparent;
+      border:none;
+      z-index:1001;
+      margin-left:auto;
+    }
+    .hamburger span{
+      width:20px;
+      height:2px;
+      background:#000;
+      border-radius:1px;
+      transition:all 0.3s ease;
+      display:block;
+    }
+    .hamburger.active span:nth-child(1){
+      transform:rotate(45deg) translate(5px, 5px);
+    }
+    .hamburger.active span:nth-child(2){
+      opacity:0;
+    }
+    .hamburger.active span:nth-child(3){
+      transform:rotate(-45deg) translate(7px, -6px);
+    }
+
+    /* Mobile Menu Dropdown */
+    .mobile-menu{
+      display:none;
+      position:absolute;
+      top:calc(100% + 12px);
+      right:0;
+      width:280px;
+      background:#fff;
+      border:3px solid #000;
+      border-radius:24px;
+      box-shadow:0 14px 0 rgba(0,0,0,.5);
+      z-index:1000;
+    }
+    .mobile-menu.active{display:block;}
+
+    .mobile-menu-content{
+      padding:16px 0;
+    }
+    .mobile-menu .nav-links{
+      flex-direction:column;
+      gap:0;
+      width:100%;
+    }
+    .mobile-menu .nav-links a{
+      font-size:16px;
+      color:#000;
+      padding:12px 24px;
+      border-bottom:1px solid #f0f0f0;
+      transition:background-color 0.2s;
+      display:block;
+      text-align:left;
+    }
+    .mobile-menu .nav-links a:hover{
+      background-color:#f8f8f8;
+    }
+    .mobile-menu .nav-links a:last-child{
+      border-bottom:none;
+    }
+    .mobile-menu .nav-links a:after{
+      display:none;
+    }
+    .mobile-menu .nav-cta{
+      margin:16px 24px 0;
+      width:calc(100% - 48px);
+    }
+
+    /* -------------------------
+       HERO CONTENT
+    -------------------------- */
+    .hero-inner{
+      width:min(960px, calc(100% - 48px));
+      margin:70px auto 0;
+    }
+    .h1{
+      font-family:"Space Grotesk",system-ui,sans-serif;
+      font-weight:800;
+      letter-spacing:-.02em;
+      font-size:clamp(34px, 4.2vw, 54px);
+      line-height:1.06;
+      margin:0;
+    }
+    .h1-line{display:block}
+    .hero-pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 18px;
+      border:3px solid #000;
+      background:#fff;
+      border-radius:var(--pill);
+      box-shadow:0 12px 0 #000;
+      font-size:.88em;
+      white-space:nowrap;
+      margin:0 6px;
+      transform:translateY(-2px);
+    }
+    .hero-pill .mini{
+      width:22px;height:22px;
+      border-radius:999px;
+      border:2px solid #000;
+      display:grid;
+      place-items:center;
+      background:var(--hero-bg);
+      font-size:12px;
+    }
+    .hero-avatars{
+      display:inline-flex;
+      margin-left:10px;
+      transform:translateY(8px);
+    }
+    .hero-avatars a{
+      display:inline-block;
+      margin-left:-10px;
+    }
+    .hero-avatars a:first-child{
+      margin-left:0;
+    }
+    .avatar{
+      width:40px;height:40px;border-radius:999px;
+      border:3px solid #fff;
+      outline:3px solid #ff7a3d;
+      background:linear-gradient(135deg,#ffb36c,#ff6b8d);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+    .avatar img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+    .hero-avatars a:nth-child(2) .avatar{outline-color:#00c3ff;background:linear-gradient(135deg,#5de0e6,#004aad)}
+    .hero-avatars a:nth-child(3) .avatar{outline-color:#ffb86c;background:linear-gradient(135deg,#ffd86f,#fc6262)}
+
+    .hero-sub{
+      margin:22px 0 0;
+      color:var(--muted);
+      font-size:14px;
+      max-width:560px;
+    }
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;
+      border:2px solid #000;
+      border-radius:var(--pill);
+      padding:11px 20px;
+      background:#fff;
+      font-weight:600;
+      font-size:14px;
+      cursor:pointer;
+      box-shadow:0 6px 0 #000;
+      transition:transform .1s, box-shadow .1s;
+    }
+    .btn:hover{transform:translateY(1px);box-shadow:0 4px 0 #000}
+    .btn.secondary{background:var(--hero-bg)}
+    .btn .ic{
+      width:18px;height:18px;border-radius:999px;
+      border:2px solid #000;
+      display:grid;place-items:center;
+      font-size:11px;background:#fff;
+    }
+
+    /* HERO ILLUSTRATION PLACEHOLDER (swap with your SVG/PNG) */
+    .hero-art{
+      width:min(980px, calc(100% - 48px));
+      margin:64px auto 0;
+      border-radius:var(--radius-xl);
+      border:4px solid #00000000;
+      overflow:hidden;
+      background:#ff8b3d00;
+      position:relative;
+      height:260px;
+    }
+    .hero-art .ph{
+      position:absolute;inset:0;
+      display:grid;place-items:center;
+      font-family:"Space Grotesk",system-ui,sans-serif;
+      text-transform:uppercase;
+      letter-spacing:.18em;
+      font-weight:700;
+      color:rgba(0,0,0,.22);
+      font-size:14px;
+      padding:20px;
+      text-align:center;
+    }
+    /* If you want to plug image: */
+    .hero-art img{width:100%;height:100%;object-fit:cover;display:none}
+
+    /* -------------------------
+       VIDEO BREAK (REPLACES ORANGE PANEL)
+    -------------------------- */
+    .video-break{
+      background:var(--dark);
+      padding:70px 0;
+    }
+    .video-shell{
+      width:min(980px, calc(100% - 48px));
+      margin:0 auto;
+      border-radius:var(--radius-xl);
+      border:4px solid #000;
+      box-shadow:0 18px 0 rgba(0,0,0,.55);
+      overflow:hidden;
+      background:#000;
+    }
+    .video-ratio{
+      position:relative;
+      width:100%;
+      aspect-ratio:16/9; /* adjust if Figma uses different ratio */
+      background:#000;
+    }
+    .video-ratio iframe{
+      position:absolute;inset:0;
+      width:100%;height:100%;
+      border:0;
+    }
+
+    /* -------------------------
+       PROBLEM / SOLUTIONS SPLIT
+    -------------------------- */
+    .what{background:#f6fffe}
+    .what-grid{
+      display:grid;
+      grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+      gap:32px;
+      align-items:stretch;
+    }
+    .card{
+      background:#f6fffe;
+      border-radius:36px;
+      border:2px solid #000;
+      box-shadow:var(--shadow-soft);
+      padding:40px 32px 32px;
+    }
+    .card h2{
+      margin:0 0 24px;
+      font-family:"Space Grotesk",system-ui,sans-serif;
+      font-size:28px;
+      line-height:1.2;
+    }
+    .card h2 .mark{color:var(--teal)}
+    .pill-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:18px 20px;
+    }
+    .mini-pill{
+      background:#fff;
+      border:2px solid #000;
+      border-radius:32px;
+      padding:10px 14px;
+      box-shadow:0 7px 0 rgba(0,0,0,.85);
+      font-size:11px;
+    }
+    .mini-pill .t{font-weight:600;margin-bottom:4px}
+    .mini-pill .b{color:#555}
+    .cta-row{margin-top:26px}
+    .cta-row .btn-teal{
+      display:inline-flex;align-items:center;gap:10px;
+      background:var(--teal);
+      border:2px solid #000;
+      border-radius:var(--pill);
+      padding:12px 22px;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 0 #000;
+      transition:transform .1s, box-shadow .1s;
+    }
+    .cta-row .btn-teal:hover{transform:translateY(1px);box-shadow:0 4px 0 #000}
+    .btn-teal .ic{
+      width:18px;height:18px;border-radius:999px;
+      border:2px solid #000;background:#fff;
+      display:grid;place-items:center;font-size:11px;
+    }
+
+    /* Right image block placeholder */
+    .photo{
+      border-radius:34px;
+      border:2px solid #000;
+      box-shadow:0 12px 0 rgba(0,0,0,.9);
+      overflow:hidden;
+      position:relative;
+      background:#bdbdbd;
+      min-height:360px;
+    }
+    .photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .photo .label{
+      position:absolute;inset:0;
+      display:grid;place-items:center;
+      font-family:"Space Grotesk",system-ui,sans-serif;
+      color:rgba(255,255,255,.75);
+      text-shadow:0 2px 4px rgba(0,0,0,.6);
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      font-weight:700;
+      font-size:13px;
+      padding:18px;
+      text-align:center;
+      pointer-events:none;
+    }
+    .check{
+      position:absolute;left:16px;top:18px;
+      width:28px;height:28px;border-radius:999px;
+      background:#00d38f;
+      border:3px solid #fff;
+      box-shadow:0 6px 0 rgba(0,0,0,.6);
+      display:grid;place-items:center;
+      color:#fff;font-weight:800;
+    }
+    .check.big{
+      left:auto;right:16px;top:16px;
+      width:48px;height:48px;border-width:4px;
+      font-size:18px;
+    }
+
+    /* -------------------------
+       DARK FEATURES
+    -------------------------- */
+    .features{
+      background:var(--dark2);
+      color:#f7f7f7;
+      padding-bottom:96px;
+    }
+    .features-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:40px;
+      margin-bottom:40px;
+      flex-wrap:wrap;
+    }
+    .features-title{
+      font-family:"Space Grotesk",system-ui,sans-serif;
+      font-size:24px;
+      max-width:520px;
+      margin:0;
+    }
+    .features-title em{font-style:normal;font-weight:700}
+    .features-copy{
+      max-width:360px;
+      font-size:13px;
+      color:rgba(255,255,255,.82);
+    }
+    .features-copy .btn-start{
+      margin-top:16px;
+      display:inline-flex;align-items:center;gap:10px;
+      background:#85e5ff;
+      color:#000;
+      border:2px solid #fff;
+      border-radius:var(--pill);
+      padding:10px 18px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 5px 0 rgba(0,0,0,.95);
+      transition:transform .1s, box-shadow .1s;
+    }
+    .features-copy .btn-start:hover{transform:translateY(1px);box-shadow:0 3px 0 rgba(0,0,0,.95)}
+    .features-copy .btn-start .ic{
+      width:18px;height:18px;border-radius:999px;
+      border:2px solid #000;background:#fff;
+      display:grid;place-items:center;font-size:11px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:24px;
+    }
+    .fcard{
+      border-radius:28px;
+      border:2px solid #000;
+      overflow:hidden;
+      padding:20px;
+      color:#000;
+      position:relative;
+    }
+    .fcard .tag{
+      display:inline-flex;
+      padding:4px 12px;
+      border-radius:999px;
+      font-size:11px;
+      font-weight:700;
+      background:#005eff;
+      color:#fff;
+      margin-bottom:16px;
+    }
+    .fcard h3{
+      margin:0 0 10px;
+      font-family:"Space Grotesk",system-ui,sans-serif;
+      font-size:18px;
+    }
+    .fcard p{margin:0 0 12px;font-size:13px}
+    .badges{display:flex;flex-direction:column;gap:6px}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:6px 12px;
+      border-radius:999px;
+      border:2px solid #000;
+      background:#fff;
+      font-size:11px;
+    }
+    .badge .dot{width:10px;height:10px;border-radius:999px;border:2px solid #000}
+    .fcard.blue{background:#c5f3ff}
+    .fcard.mint{background:#c5fff3}
+    .fcard.peach{background:#ffe1cc}
+    .fcard.pink{background:#ffd7f1}
+
+    /* Image placeholder region inside feature cards (optional, for “room for images”) */
+    .card-media{
+      margin-top:14px;
+      border:2px solid #000;
+      border-radius:22px;
+      background:rgba(0,0,0,.08);
+      overflow:hidden;
+      aspect-ratio:16/9;
+      position:relative;
+    }
+    .card-media img{width:100%;height:100%;object-fit:cover;display:none}
+    .card-media .ph{
+      position:absolute;inset:0;
+      display:grid;place-items:center;
+      font-family:"Space Grotesk",system-ui,sans-serif;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      font-weight:700;
+      color:rgba(0,0,0,.35);
+      font-size:11px;
+      text-align:center;
+      padding:10px;
+    }
+
+    .fwide{
+      grid-column:1 / -1;
+      background:#ddebff;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+      padding-right:28px;
+    }
+    .chart-ph{
+      flex:0 0 240px;
+      height:160px;
+      border-radius:24px;
+      border:2px solid #000;
+      background:#222;
+      position:relative;
+      overflow:hidden;
+    }
+    .chart-ph:after{
+      content:"";
+      position:absolute;
+      left:14px;right:14px;bottom:18px;
+      height:40%;
+      border-radius:999px;
+      background:linear-gradient(135deg,#00d1ff,#ff4b23);
+      box-shadow:0 0 0 2px #fff;
+      opacity:.92;
+    }
+
+    /* -------------------------
+       HOW IT WORKS
+    -------------------------- */
+    .how{
+      background:#bff8ff;
+      text-align:center;
+    }
+    .how h2{
+      margin:0;
+      font-family:"Space Grotesk",system-ui,sans-serif;
+      font-size:26px;
+    }
+    .steps{
+      margin-top:36px;
+      display:flex;
+      gap:24px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    .step{
+      flex:1 1 0;
+      min-width:260px;
+      max-width:320px;
+      text-align:left;
+      background:#e6fdff;
+      border:2px solid #000;
+      border-radius:28px;
+      box-shadow:0 12px 0 rgba(0,0,0,.4);
+      padding:24px 20px 18px;
+    }
+    .n{
+      font-size:12px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color:#666;
+      margin-bottom:6px;
+    }
+    .step h3{
+      margin:0 0 10px;
+      font-family:"Space Grotesk",system-ui,sans-serif;
+      font-size:18px;
+    }
+    .step p{margin:0 0 16px;font-size:13px}
+    .step-media{
+      border:2px solid #000;
+      border-radius:20px;
+      overflow:hidden;
+      aspect-ratio:16/9;
+      position:relative;
+      background:linear-gradient(135deg,#00d1ff,#ff4b23);
+    }
+    .step-media img{width:100%;height:100%;object-fit:cover;display:none}
+    .step-media .ph{
+      position:absolute;inset:0;
+      display:grid;place-items:center;
+      font-family:"Space Grotesk",system-ui,sans-serif;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      font-weight:800;
+      color:rgba(255,255,255,.75);
+      text-align:center;
+      font-size:11px;
+      padding:10px;
+    }
+
+    /* -------------------------
+       WAITLIST
+    -------------------------- */
+    .waitlist{background:#e0fbff}
+    .wait-inner{
+      width:min(720px, calc(100% - 48px));
+      margin:0 auto;
+      text-align:center;
+    }
+    .wait-inner h2{
+      margin:0;
+      font-family:"Space Grotesk",system-ui,sans-serif;
+      font-size:24px;
+    }
+    .wait-inner p{
+      margin:8px auto 24px;
+      color:#555;
+      font-size:13px;
+      max-width:540px;
+    }
+    form{
+      background:#f6ffff;
+      border:2px solid #000;
+      border-radius:24px;
+      box-shadow:0 10px 0 rgba(0,0,0,.3);
+      padding:24px 24px 28px;
+      text-align:left;
+    }
+    .form-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px 18px;
+    }
+    .field{font-size:12px}
+    label{display:block;margin-bottom:4px;font-weight:600}
+    input,select{
+      width:100%;
+      border-radius:var(--pill);
+      border:1px solid #c5d6dd;
+      padding:9px 14px;
+      font-size:13px;
+      outline:none;
+      background:#fff;
+    }
+    input:focus,select:focus{box-shadow:0 0 0 3px rgba(0,200,255,.25)}
+    .submit-row{
+      margin-top:16px;
+      display:flex;
+      justify-content:center;
+    }
+    .submit{
+      width:220px;max-width:100%;
+      border-radius:var(--pill);
+      border:2px solid #000;
+      background:#111;
+      color:#fff;
+      font-weight:700;
+      padding:11px 20px;
+      cursor:pointer;
+      box-shadow:0 7px 0 rgba(0,0,0,.6);
+      transition:transform .1s, box-shadow .1s;
+    }
+    .submit:hover{transform:translateY(1px);box-shadow:0 4px 0 rgba(0,0,0,.6)}
+    .form-note{
+      text-align:center;
+      margin-top:12px;
+      font-size:12px;
+      color:#444;
+      display:none;
+    }
+    .form-note.show{display:block}
+
+    /* -------------------------
+       FAQ
+    -------------------------- */
+    .faq{background:#fff}
+    .faq-inner{
+      width:min(720px, calc(100% - 48px));
+      margin:0 auto;
+    }
+    .faq-head{text-align:center;margin-bottom:30px}
+    .faq-head h2{
+      margin:0;
+      font-family:"Space Grotesk",system-ui,sans-serif;
+      font-size:22px;
+    }
+    .faq-head p{margin:6px 0 0;color:#666;font-size:13px}
+    .faq-box{
+      border:1px solid #ddd;
+      border-radius:24px;
+      overflow:hidden;
+      background:#fafafa;
+    }
+    .qa + .qa{border-top:1px solid #eee}
+    .q{
+      padding:14px 18px;
+      cursor:pointer;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-size:14px;
+      font-weight:600;
+      user-select:none;
+    }
+    .q:after{
+      content:"+";
+      font-size:18px;
+      transition:transform .2s;
+    }
+    .qa.open .q:after{content:"−"}
+    .a{
+      max-height:0;
+      overflow:hidden;
+      padding:0 18px;
+      color:#555;
+      font-size:13px;
+      transition:max-height .25s ease, padding .25s ease;
+    }
+    .qa.open .a{max-height:240px;padding:0 18px 16px}
+
+    /* -------------------------
+       FOOTER
+    -------------------------- */
+    footer{
+      background:#050505;
+      color:rgba(255,255,255,.85);
+      padding:40px 0 24px;
+    }
+    .ftop{
+      display:flex;
+      gap:40px;
+      justify-content:space-between;
+      align-items:flex-start;
+      padding-bottom:24px;
+      border-bottom:1px solid rgba(255,255,255,.12);
+      flex-wrap:wrap;
+    }
+    .fbrand{font-family:"Space Grotesk",system-ui,sans-serif}
+    .flogo{
+      font-weight:800;
+      letter-spacing:.2em;
+      font-size:18px;
+      margin-bottom:12px;
+    }
+    .fnav{display:flex;flex-direction:column;gap:4px;font-size:12px}
+    .fcontact{max-width:340px;font-size:12px}
+    .fcontact .t{font-weight:700;margin-bottom:8px}
+    .sub{
+      display:flex;gap:6px;align-items:center;margin:8px 0 10px;
+    }
+    .sub input{
+      border-radius:var(--pill);
+      border:1px solid #555;
+      background:#020202;
+      color:#fff;
+      padding:7px 10px;
+      font-size:12px;
+    }
+    .sub button{
+      border-radius:var(--pill);
+      background:#00d1ff;
+      border:1px solid #000;
+      padding:7px 12px;
+      font-weight:800;
+      font-size:11px;
+      cursor:pointer;
+    }
+    .social{display:flex;gap:8px;align-items:center;font-size:11px}
+    .ico{
+      width:20px;height:20px;border-radius:999px;
+      border:1px solid #fff;
+      display:grid;place-items:center;
+      font-size:11px;
+    }
+    .fbottom{
+      display:flex;justify-content:space-between;align-items:center;
+      padding-top:14px;
+      font-size:11px;
+      color:rgba(255,255,255,.55);
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .fbottom a{color:inherit}
+
+    /* -------------------------
+       RESPONSIVE
+    -------------------------- */
+    @media (max-width:960px){
+      .what-grid{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .fwide{flex-direction:column;align-items:stretch}
+      .chart-ph{width:100%;flex:auto}
+    }
+    @media (max-width:1200px){
+      .hamburger{
+        display:flex !important;
+      }
+      .desktop-only{
+        display:none !important;
+      }
+      .hero{
+        min-height:auto;
+        padding-top:20px;
+        padding-bottom:60px;
+        background-size:cover;
+        background-position:center center;
+      }
+      .nav{
+        padding:12px 16px;
+        gap:12px;
+      }
+      .nav-left{
+        width:100%;
+        justify-content:space-between;
+        gap:16px;
+      }
+      .logo{
+        font-size:16px;
+      }
+      .logo img{
+        height:28px;
+      }
+      .nav-links{
+        order:3;
+        width:100%;
+        justify-content:center;
+        gap:16px;
+        font-size:13px;
+        padding-top:8px;
+      }
+      .nav-cta{
+        font-size:12px;
+        padding:6px 12px;
+      }
+      .hero-inner{
+        margin-top:40px;
+      }
+      .h1{
+        font-size:clamp(28px, 8vw, 42px);
+      }
+      .hero-pill{
+        font-size:0.85em;
+        padding:6px 14px;
+      }
+      .hero-avatars{
+        margin-left:6px;
+      }
+      .hero-avatars a{
+        margin-left:-8px;
+      }
+      .avatar{
+        width:32px;
+        height:32px;
+        border:2px solid #fff;
+        outline:2px solid #ff7a3d;
+      }
+      .hero-sub{
+        font-size:13px;
+        margin-top:18px;
+      }
+      .hero-actions{
+        margin-top:18px;
+        gap:10px;
+      }
+      .btn{
+        font-size:13px;
+        padding:9px 16px;
+      }
+      .hero-art{
+        height:180px;
+        margin-top:40px;
+      }
+    }
+    @media (max-width:720px){
+      section{padding:60px 0}
+      .hero{padding-bottom:50px}
+      .form-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:480px){
+      .hero{
+        padding-top:16px;
+        padding-bottom:40px;
+      }
+      .nav{
+        padding:10px 12px;
+      }
+      .logo{
+        font-size:14px;
+      }
+      .logo img{
+        height:24px;
+      }
+      .nav-links{
+        font-size:12px;
+        gap:12px;
+      }
+      .nav-cta{
+        font-size:11px;
+        padding:5px 10px;
+      }
+      .nav-cta .dot{
+        width:18px;
+        height:18px;
+        font-size:10px;
+      }
+      .hero-inner{
+        margin-top:30px;
+      }
+      .h1{
+        font-size:clamp(24px, 9vw, 36px);
+      }
+      .hero-pill{
+        font-size:0.8em;
+        padding:5px 12px;
+        margin:0 4px;
+      }
+      .hero-pill .mini{
+        width:18px;
+        height:18px;
+        font-size:10px;
+      }
+      .hero-avatars{
+        margin-left:4px;
+        transform:translateY(6px);
+      }
+      .hero-avatars a{
+        margin-left:-6px;
+      }
+      .avatar{
+        width:28px;
+        height:28px;
+      }
+      .hero-sub{
+        font-size:12px;
+        margin-top:16px;
+      }
+      .hero-actions{
+        flex-direction:column;
+        width:100%;
+      }
+      .btn{
+        width:100%;
+        justify-content:center;
+        font-size:12px;
+        padding:10px 16px;
+      }
+      .hero-art{
+        height:150px;
+        margin-top:32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HERO -->
+  <section class="hero" id="top">
+  <div class="container">
+    <header class="nav" role="navigation" aria-label="Primary">
+      <div class="nav-left">
+        <div class="logo">
+          <img src="logo.png" class="h-10 w-auto" alt="OCHA" />
+        </div>
+
+        <nav class="nav-links desktop-only">
+          <a href="#problem">Problem</a>
+          <a href="#solution">Solution</a>
+          <a href="#how">How it works</a>
+          <a href="#faqs">FAQs</a>
+        </nav>
+      </div>
+
+      <button class="nav-cta desktop-only" type="button" data-scroll="#waitlist">
+        <span class="dot">💬</span>
+        <span>Get Quote</span>
+      </button>
+
+      <button
+        class="hamburger"
+        id="hamburger"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- ✅ MOBILE MENU (MOVED INSIDE HEADER) -->
+      <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+          <nav class="nav-links">
+            <a href="#problem" class="mobile-link">Problem</a>
+            <a href="#solution" class="mobile-link">Solution</a>
+            <a href="#how" class="mobile-link">How it works</a>
+            <a href="#faqs" class="mobile-link">FAQs</a>
+          </nav>
+
+          <button class="nav-cta" type="button" data-scroll="#waitlist" id="mobileCta">
+            <span class="dot">💬</span>
+            <span>Get Quote</span>
+          </button>
+        </div>
+      </div>
+      <!-- ✅ END MOBILE MENU -->
+
+    </header>
+  </div>
+
+  <div class="hero-inner">
+    <h1 class="h1">
+      <span class="h1-line">
+        From
+        <span class="hero-pill">
+          warehouse
+          <span class="mini">📦</span>
+        </span>
+        to
+      </span>
+      <span class="h1-line">
+        customer
+        <span class="hero-avatars" aria-hidden="true">
+          <span class="avatar">
+            <img src="avatar-1.jpg" alt="" />
+          </span>
+          <span class="avatar">
+            <img src="avatar-2.jpg" alt="" />
+          </span>
+          <span class="avatar">
+            <img src="avatar-3.jpg" alt="" />
+          </span>
+        </span>
+
+      </span>
+      <span class="h1-line">nothing gets lost.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Warehousing, fulfillment, and delivery with real-time inventory tools, zero guesswork,
+      and full visibility from shelf to customer.
+    </p>
+
+    <div class="hero-actions">
+      <button class="btn" type="button" data-scroll="#problem">
+        <span class="ic">➜</span>
+        <span>Find out More</span>
+      </button>
+      <button class="btn secondary" type="button" data-scroll="#waitlist">
+        <span class="ic">★</span>
+        <span>Get Quote</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-art" aria-label="Hero illustration image placeholder"></div>
+</section>
+
+
+  <!-- VIDEO BREAK (replaces orange break) -->
+  <section class="video-break" aria-label="Video section">
+    <div class="video-shell">
+      <div class="video-ratio">
+        <!-- Replace VIDEO_ID with your YouTube ID -->
+        <iframe
+          src="https://www.youtube.com/embed/VIDEO_ID?rel=0&modestbranding=1"
+          title="OCHA video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="what" id="problem">
+    <div class="container what-grid">
+      <div class="card">
+        <h2>What <span class="mark">OCHA</span> Understands and Solves</h2>
+
+        <div class="pill-grid">
+          <div class="mini-pill">
+            <div class="t">Burden of Expensive Warehouse Costs</div>
+            <div class="b">Rented space, utilities, and staffing pile up while orders grow.</div>
+          </div>
+          <div class="mini-pill">
+            <div class="t">Challenges of Managing Fulfillment Staff</div>
+            <div class="b">Complex handoffs across packing, shipping, and inventory create errors.</div>
+          </div>
+          <div class="mini-pill">
+            <div class="t">Invisible Inventory and Losses</div>
+            <div class="b">Unclear stock levels lead to theft, overstock, and missed sales.</div>
+          </div>
+          <div class="mini-pill">
+            <div class="t">Counterfeit Products Eroding Trust</div>
+            <div class="b">Fake items damage your reputation and customer loyalty.</div>
+          </div>
+          <div class="mini-pill">
+            <div class="t">Time and Resource Drain</div>
+            <div class="b">Logistics pulls attention away from growth and product development.</div>
+          </div>
+          <div class="mini-pill">
+            <div class="t">Inconsistent Customer Experience</div>
+            <div class="b">Delays and fragmented operations lead to poor delivery outcomes.</div>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <button class="btn-teal" type="button" data-scroll="#solution">
+            <span class="ic">↓</span>
+            <span>Our Solution</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- PHOTO: add your image by setting src + removing display:none in CSS -->
+      <div class="photo" aria-label="Warehouse photo placeholder">
+        <span class="check big">✓</span>
+        <span class="check">✓</span>        
+        <img src="img1.png" alt="Warehouse and staff">                
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION / FEATURES -->
+  <section class="features" id="solution">
+    <div class="container">
+      <div class="features-head">
+        <h3 class="features-title">
+          Everything you need to <em>store</em>, <em>pack</em>, and <em>deliver</em> — without confusion.
+        </h3>
+        <div class="features-copy">
+          OCHA brings warehouses, stores, and deliveries into one view so you always know what you have and where it is.
+          <br>
+          <button class="btn-start" type="button" data-scroll="#waitlist">
+            <span class="ic">➜</span>
+            <span>Get Started</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="fcard blue">
+          <div class="tag">Real-Time Inventory Tracking</div>
+          <h3>Know your stock instantly.</h3>
+          <p>Sync inventory across every channel and stop guessing what’s on the shelf.</p>
+          <div class="badges">
+            <div class="badge"><span class="dot"></span><span>Accurate item counts</span></div>
+            <div class="badge"><span class="dot"></span><span>No more manual audits</span></div>
+            <div class="badge"><span class="dot"></span><span>Prevent “out of stock” surprises</span></div>
+          </div>
+
+          <!-- OPTIONAL media placeholder -->
+          <div class="card-media" aria-label="Feature image placeholder">
+            <!-- <img src="assets/feature-1.png" alt="Inventory tracking UI"> -->
+            <div class="ph">Feature image placeholder</div>
+          </div>
+        </article>
+
+        <article class="fcard mint">
+          <div class="tag">Multi-Warehouse Visibility</div>
+          <h3>See all your warehouses in one place.</h3>
+          <p>Track every location from one dashboard, whether it’s yours or ours.</p>
+          <div class="badges">
+            <div class="badge"><span class="dot"></span><span>Unify 1P + 3PL locations</span></div>
+            <div class="badge"><span class="dot"></span><span>Spot delays early</span></div>
+          </div>
+
+          <div class="card-media" aria-label="Feature image placeholder">
+            <!-- <img src="assets/feature-2.png" alt="Warehouses overview"> -->
+            <div class="ph">Feature image placeholder</div>
+          </div>
+        </article>
+
+        <article class="fcard peach">
+          <div class="tag">Order Orchestration</div>
+          <h3>Orders go out the right way, every time.</h3>
+          <p>Route orders with rules that choose the best fulfillment node automatically.</p>
+          <div class="badges">
+            <div class="badge"><span class="dot"></span><span>FIFO packing support</span></div>
+            <div class="badge"><span class="dot"></span><span>Courier/service level rules</span></div>
+          </div>
+
+          <div class="card-media" aria-label="Feature image placeholder">
+            <!-- <img src="assets/feature-3.png" alt="Order routing UI"> -->
+            <div class="ph">Feature image placeholder</div>
+          </div>
+        </article>
+
+        <article class="fcard pink">
+          <div class="tag">Smart Logistics &amp; Tracking</div>
+          <h3>Connect where you already sell.</h3>
+          <p>Integrate your storefronts and marketplaces and generate tracking links instantly.</p>
+          <div class="badges">
+            <div class="badge"><span class="dot"></span><span>Channel-ready integrations</span></div>
+            <div class="badge"><span class="dot"></span><span>Live tracking links</span></div>
+          </div>
+
+          <div class="card-media" aria-label="Feature image placeholder">
+            <!-- <img src="assets/feature-4.png" alt="Integrations UI"> -->
+            <div class="ph">Feature image placeholder</div>
+          </div>
+        </article>
+
+        <article class="fcard blue">
+          <div>
+            <div class="tag">Merchant Dashboard</div>
+            <h3>See everything at a glance.</h3>
+            <p>View performance, orders, and inventory in a single control panel.</p>
+
+            <!-- Optional wide-image placeholder -->
+            <div class="card-media" aria-label="Dashboard image placeholder" style="max-width:520px">
+              <!-- <img src="assets/dashboard.png" alt="Dashboard preview"> -->
+              <div class="ph">Dashboard image placeholder</div>
+            </div>
+          </div>
+          
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="container">
+      <h2>How OCHA Works</h2>
+      <div class="steps">
+        <article class="step">
+          <div class="n">01</div>
+          <h3>Store at Source</h3>
+          <p>Your inventory stays close to where it sells best. OCHA plugs into your warehouse or one of ours.</p>
+          <div class="step-media" aria-label="Step image placeholder">
+            <!-- <img src="assets/step-1.jpg" alt="Store at source"> -->
+            <div class="ph">Step image placeholder</div>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="n">02</div>
+          <h3>Pack, Ship, Same Day</h3>
+          <p>Orders flow into one queue with clear picking, packing, and courier instructions.</p>
+          <div class="step-media" aria-label="Step image placeholder">
+            <!-- <img src="assets/step-2.jpg" alt="Pack and ship"> -->
+            <div class="ph">Step image placeholder</div>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="n">03</div>
+          <h3>End-to-End Control</h3>
+          <p>Track every parcel, every touchpoint, and every return with a real-time merchant dashboard.</p>
+          <div class="step-media" aria-label="Step image placeholder">
+            <!-- <img src="assets/step-3.jpg" alt="End to end control"> -->
+            <div class="ph">Step image placeholder</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAITLIST -->
+  <section class="waitlist" id="waitlist">
+    <div class="wait-inner">
+      <h2>Join the OCHA Merchant Waitlist</h2>
+      <p>
+        We’re rolling out OCHA with a limited group of merchants. Share a few details and we’ll reach out when there’s a spot.
+      </p>
+
+      <form id="waitlistForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="company">Company name</label>
+            <input id="company" name="company" placeholder="Your company" required />
+          </div>
+          <div class="field">
+            <label for="fullname">Full name</label>
+            <input id="fullname" name="fullname" placeholder="Your name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="website">Website / Store URL</label>
+            <input id="website" name="website" type="url" placeholder="https://" />
+          </div>
+          <div class="field">
+            <label for="volume">Monthly order volume</label>
+            <select id="volume" name="volume" required>
+              <option value="">Choose…</option>
+              <option value="lt500">&lt; 500 orders</option>
+              <option value="500-2000">500 – 2,000 orders</option>
+              <option value="2000-10000">2,000 – 10,000 orders</option>
+              <option value="gt10000">&gt; 10,000 orders</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="country">Primary country</label>
+            <input id="country" name="country" placeholder="Country / region" required />
+          </div>
+        </div>
+
+        <div class="submit-row">
+          <button class="submit" type="submit">Join Waitlist</button>
+        </div>
+
+        <div class="form-note" id="formNote" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faqs">
+    <div class="faq-inner">
+      <div class="faq-head">
+        <h2>Your Questions, Answered.</h2>
+        <p>Curious about how OCHA works for your business? Start with these common questions.</p>
+      </div>
+
+      <div class="faq-box" id="faqBox">
+        <div class="qa open">
+          <div class="q">What is OCHA?</div>
+          <div class="a">
+            OCHA is a fulfillment platform that connects your stores, warehouses, and delivery partners into one real-time system.
+          </div>
+        </div>
+
+        <div class="qa">
+          <div class="q">Can I use my existing warehouse and couriers?</div>
+          <div class="a">
+            Yes—connect your existing facilities and delivery partners and keep full visibility and tracking via OCHA.
+          </div>
+        </div>
+
+        <div class="qa">
+          <div class="q">How quickly can we get set up?</div>
+          <div class="a">
+            Typical setups take weeks depending on integrations and how many locations/channels you connect.
+          </div>
+        </div>
+
+        <div class="qa">
+          <div class="q">Is OCHA right for small brands?</div>
+          <div class="a">
+            It’s ideal for growing e-commerce brands that need tighter inventory control and delivery operations.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="ftop">
+        <div class="fbrand">
+          <div class="logo">
+          <img src="logo.png" class="h-10 w-auto" alt="OCHA" />
+          </div>  
+          <div class="fnav">
+            <a href="#problem">Problem</a>
+            <a href="#solution">Solution</a>
+            <a href="#how">How it works</a>
+            <a href="#faqs">FAQs</a>
+          </div>
+        </div>
+
+        <div class="fcontact">
+          <div class="t">Keep in touch</div>
+          <div class="sub">
+            <input type="email" placeholder="Email address" aria-label="Email address"/>
+            <button type="button">Subscribe</button>
+          </div>
+          <div class="social">
+            <span>Follow us</span>
+            <span class="ico">in</span>
+            <span class="ico">f</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fbottom">
+        <div>Copyright © OCHA. All rights reserved.</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="#top">Cookies</a>
+          <a href="#top">Privacy policy</a>
+          <a href="#top">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // -------------------------
+    // Hamburger Menu Toggle
+    // -------------------------
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function toggleMenu() {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+      document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+    }
+
+    hamburger.addEventListener('click', toggleMenu);
+
+    // Close menu when clicking on a link
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        toggleMenu();
+      });
+    });
+
+    // Close menu when clicking outside
+    mobileMenu.addEventListener('click', (e) => {
+      if (e.target === mobileMenu) {
+        toggleMenu();
+      }
+    });
+
+    // -------------------------
+    // Smooth scroll from buttons/links with data-scroll
+    // -------------------------
+    document.querySelectorAll("[data-scroll]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const sel = el.getAttribute("data-scroll");
+        const target = document.querySelector(sel);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    // -------------------------
+    // FAQ accordion
+    // -------------------------
+    document.querySelectorAll("#faqBox .q").forEach((q) => {
+      q.addEventListener("click", () => {
+        const item = q.parentElement;
+        const isOpen = item.classList.contains("open");
+
+        // close others
+        document.querySelectorAll("#faqBox .qa.open").forEach((open) => {
+          if (open !== item) open.classList.remove("open");
+        });
+
+        // toggle clicked
+        item.classList.toggle("open", !isOpen);
+      });
+    });
+
+    // -------------------------
+    // Waitlist form basic validation + fake submit behavior
+    // (replace with real API call)
+    // -------------------------
+    const form = document.getElementById("waitlistForm");
+    const note = document.getElementById("formNote");
+
+    function showNote(msg, ok) {
+      note.textContent = msg;
+      note.classList.add("show");
+      note.style.color = ok ? "#0a6" : "#b00";
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const requiredIds = ["company", "fullname", "email", "volume", "country"];
+      let valid = true;
+
+      requiredIds.forEach((id) => {
+        const el = document.getElementById(id);
+        const empty = !el.value || !String(el.value).trim();
+        if (empty) valid = false;
+      });
+
+      // very light email check
+      const email = document.getElementById("email").value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) valid = false;
+
+      if (!valid) {
+        showNote("Please fill in all required fields with a valid email.", false);
+        return;
+      }
+
+      // Fake submit success
+      showNote("Thanks! You’ve been added to the waitlist. (Replace this with your API submission.)", true);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
